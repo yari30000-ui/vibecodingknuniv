@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>중앙고등학교 바이브코딩</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-content: center;
+      background: #0f172a;
+      color: white;
+      font-family: sans-serif;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>중앙고등학교 바이브코딩 시작!</h1>
+    <p>내 이름: [이정현]</p>
+    <button onclick="document.getElementById('message').textContent = '오늘도 1% 성장!'">오늘의 각오</button>
+    <p id="message"></p>
+    <p id="count"></p>
+    <p id="cps"></p>
+  </main>
+  <script>
+    let clicks = 0;
+    const button = document.querySelector('button');
+    const clickTimes = [];
+    const count = document.getElementById('count');
+    const cps = document.getElementById('cps');
+
+    button.addEventListener('click', () => {
+      clickTimes.push(Date.now());
+      count.textContent = `누른 횟수: ${++clicks}회`;
+      updateCps();
+    });
+
+    function updateCps() {
+      const cutoff = Date.now() - 1000;
+      while (clickTimes.length && clickTimes[0] <= cutoff) clickTimes.shift();
+      cps.textContent = `초당 클릭수: ${clickTimes.length}회`;
+    }
+
+    document.addEventListener('keydown', event => {
+      if (event.code !== 'Space') return;
+      const target = event.target;
+      if (target instanceof HTMLElement &&
+          (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if (target !== button) {
+        event.preventDefault();
+        if (!event.repeat) button.click();
+      }
+    });
+
+    setInterval(updateCps, 100);
+  </script>
+</body>
+</html>
